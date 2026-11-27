@@ -8,9 +8,13 @@ async function callApi(server, token, path, method='GET', body=null){
   if(token) headers['Authorization'] = 'Bearer ' + token
   const opts = {method, headers}
   if(body) opts.body = JSON.stringify(body)
-  const r = await fetch(server.replace(/\/$/,'') + path, opts)
-  if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
-  return await r.json()
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(), 8000)
+  try{
+    const r = await fetch(server.replace(/\/$/,'') + path, {...opts, signal: controller.signal})
+    if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
+    return await r.json()
+  }finally{ clearTimeout(timer) }
 }
 
 async function getCurrentTabHost(){

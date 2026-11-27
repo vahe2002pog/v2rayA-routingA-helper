@@ -15,11 +15,11 @@ const i18n = {
     logged_out: 'Logged out',
     login_failed: 'Login failed: ',
     // popup
-    proxy_loading: 'Loading...',
-    proxy_working: 'Working',
-    proxy_ready: 'Ready',
     proxy_stop: 'Stop',
     proxy_start: 'Start',
+    core_pending: 'Sending command...',
+    core_command_done: 'Command accepted',
+    core_command_failed: 'Could not confirm command result: ',
     current_host: 'Current host:',
     show_domains_title: 'Show contacted domains',
     reload_title: 'Reload',
@@ -49,9 +49,6 @@ const i18n = {
     proxy_mode_include: 'Only listed domains',
     proxy_mode_all: 'All traffic',
     proxy_browser_domains: 'Proxied domains (one per line)',
-    proxy_fetch_ports: 'Fetch port from v2rayA',
-    proxy_fetch_ok: 'Port fetched: ',
-    proxy_fetch_failed: 'Fetch failed: ',
     proxy_save: 'Save proxy settings',
     proxy_saved: 'Proxy settings saved',
     proxy_on: 'Proxy: ON',
@@ -60,9 +57,11 @@ const i18n = {
     proxy_hint_no_host: 'No host to toggle',
     proxy_hint_disabled: 'Browser proxy is disabled in settings',
     proxy_via: 'via',
-    proxy_no_ports: 'No inbound ports available',
   },
   ru: {
+    core_pending: 'Отправка команды...',
+    core_command_done: 'Команда принята',
+    core_command_failed: 'Не удалось подтвердить результат команды: ',
     // settings
     settings_title: 'Настройки',
     server_url: 'URL сервера',
@@ -78,9 +77,6 @@ const i18n = {
     logged_out: 'Вы вышли',
     login_failed: 'Ошибка входа: ',
     // popup
-    proxy_loading: 'Загрузка...',
-    proxy_working: 'Работает',
-    proxy_ready: 'Готов',
     proxy_stop: 'Стоп',
     proxy_start: 'Старт',
     current_host: 'Текущий хост:',
@@ -112,9 +108,6 @@ const i18n = {
     proxy_mode_include: 'Только указанные домены',
     proxy_mode_all: 'Весь трафик',
     proxy_browser_domains: 'Домены через прокси (по одному на строке)',
-    proxy_fetch_ports: 'Получить порт из v2rayA',
-    proxy_fetch_ok: 'Получен порт: ',
-    proxy_fetch_failed: 'Ошибка получения: ',
     proxy_save: 'Сохранить настройки прокси',
     proxy_saved: 'Настройки прокси сохранены',
     proxy_on: 'Прокси: ВКЛ',
@@ -123,7 +116,6 @@ const i18n = {
     proxy_hint_no_host: 'Нет хоста для переключения',
     proxy_hint_disabled: 'Прокси браузера отключён в настройках',
     proxy_via: 'через',
-    proxy_no_ports: 'Нет доступных портов',
   }
 }
 

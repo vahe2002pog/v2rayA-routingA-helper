@@ -8,9 +8,13 @@ async function callApi(server, token, path, method='GET', body=null){
   if(token) headers['Authorization'] = 'Bearer ' + token
   const opts = {method, headers}
   if(body) opts.body = JSON.stringify(body)
-  const r = await fetch(server.replace(/\/$/,'') + path, opts)
-  if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
-  return await r.json()
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(), 8000)
+  try{
+    const r = await fetch(server.replace(/\/$/,'') + path, {...opts, signal: controller.signal})
+    if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
+    return await r.json()
+  }finally{ clearTimeout(timer) }
 }
 
 async function login(){
@@ -18,6 +22,9 @@ async function login(){
   const username = document.getElementById('username').value
   const password = document.getElementById('password').value
   const status = document.getElementById('status')
+  const loginButton = document.getElementById('btnLogin')
+  if(loginButton.disabled) return
+  loginButton.disabled = true
   status.textContent = ''
   try{
     const resp = await callApi(server, null, '/api/login', 'POST', {username, password})
@@ -32,6 +39,7 @@ async function login(){
     status.textContent = t('login_ok')
     setTimeout(()=>{ location.href = 'popup.html' }, 400)
   }catch(e){ status.textContent = t('login_failed') + e.message }
+  finally{ loginButton.disabled = false }
 }
 
 window.onload = async ()=>{
@@ -74,7 +82,6 @@ window.onload = async ()=>{
   const proxyDomains = document.getElementById('proxyDomains')
   const proxyStatus = document.getElementById('proxyStatus')
   const btnSaveProxy = document.getElementById('btnSaveProxy')
-  const btnFetchPorts = document.getElementById('btnFetchPorts')
 
   async function loadProxy(){
     const r = await sendMsg({type:'PROXY_GET_CONFIG'})
@@ -103,17 +110,6 @@ window.onload = async ()=>{
     if(proxyStatus) proxyStatus.textContent = (r && r.ok) ? t('proxy_saved') : ((r && r.error) || t('save_failed'))
   }
 
-  if(btnFetchPorts) btnFetchPorts.onclick = async ()=>{
-    if(proxyStatus) proxyStatus.textContent = '...'
-    const r = await sendMsg({type:'PROXY_FETCH_PORTS'})
-    if(!r || !r.ok){ if(proxyStatus) proxyStatus.textContent = (t('proxy_fetch_failed') || 'Fetch failed: ') + ((r && r.error) || 'unknown'); return }
-    const data = r.data || {}
-    const port = data.http || 0
-    if(!port){ if(proxyStatus) proxyStatus.textContent = t('proxy_no_ports') || 'No inbound ports available'; return }
-    if(proxyScheme) proxyScheme.value = 'http'
-    if(proxyPort) proxyPort.value = port
-    if(proxyStatus) proxyStatus.textContent = (t('proxy_fetch_ok') || 'Port: ') + 'HTTP ' + port
-  }
   // Language picker
   const langBtns = document.querySelectorAll('.lang-btn')
   function setActiveLang(lang){

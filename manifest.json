@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "v2rayA RoutingA Helper",
   "version": "1.3",
-  "description": "Manage browser proxy domains and v2rayA core status from popup.",
+  "description": "Manage browser proxy domains and manually start or stop v2rayA from popup.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "RoutingA Helper",

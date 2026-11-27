@@ -20,80 +20,29 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 			})
 		}
 
-		// Proxy state button: fetch /api/touch and show status; allow toggle
-		const proxyBtn = document.getElementById('proxyState')
-		function fetchWithTimeout(url, opts, ms){
-			const ctrl = new AbortController()
-			const timer = setTimeout(()=> ctrl.abort(), ms)
-			return fetch(url, {...opts, signal: ctrl.signal}).finally(()=> clearTimeout(timer))
-		}
-		async function updateProxyState(){
-			if(!proxyBtn) return
-			proxyBtn.classList.remove('btn-neutral')
-			try{
-				if(typeof getServer !== 'function') throw new Error('no getServer')
-				const s = await getServer()
-				const server = (s.serverUrl || 'http://192.168.1.1:2017').replace(/\/$/,'')
-				const token = s.token
-				const headers = {'Content-Type':'application/json'}
-				if(token) headers['Authorization'] = 'Bearer ' + token
-				const r = await fetchWithTimeout(server + '/api/touch', {method:'GET', headers}, 4000)
-				if(!r.ok) throw new Error(r.status)
-				const resp = await r.json()
-				if(!resp || resp.code !== 'SUCCESS' || !resp.data) throw new Error('no data')
-				const running = !!resp.data.running
-				const touch = resp.data.touch || {}
-				const connected = (touch.connectedServers && touch.connectedServers.length) ? touch.connectedServers.length : (touch.connectedServer ? touch.connectedServer.length : 0)
-				const isWorking = running && connected > 0
-				proxyBtn.textContent = isWorking ? t('proxy_working') : t('proxy_ready')
-				proxyBtn.dataset.state = running ? 'running' : 'stopped'
-				proxyBtn.dataset.label = isWorking ? 'working' : 'ready'
-				proxyBtn.classList.remove('state-working','state-ready','state-starting')
-				if(isWorking) proxyBtn.classList.add('state-working')
-				else proxyBtn.classList.add('state-ready')
-			}catch(e){
-				proxyBtn.textContent = t('proxy_ready')
-				proxyBtn.dataset.state = 'stopped'
-				proxyBtn.dataset.label = 'ready'
-				proxyBtn.classList.remove('state-working','state-ready','state-starting')
-				proxyBtn.classList.add('state-ready')
-			}
-		}
-		if(proxyBtn){ proxyBtn.addEventListener('click', async ()=>{
-			// show loader on click
-			const prevText = proxyBtn.textContent
-			proxyBtn.textContent = '...'
-			// keep loader neutral style
-			proxyBtn.classList.remove('state-working','state-ready','state-starting')
-			proxyBtn.classList.add('btn-neutral')
-			proxyBtn.disabled = true
-			try{
-				const s = await getServer()
-				const server = s.serverUrl || 'http://192.168.1.1:2017'
-				const token = s.token
-				const state = proxyBtn.dataset.state || 'stopped'
-				if(state === 'running'){
-					// stop
-					try{ await callApi(server, token, '/api/v2ray', 'DELETE') }catch(e){ /* ignore */ }
-				}else{
-					try{ await callApi(server, token, '/api/v2ray', 'POST') }catch(e){ /* ignore */ }
-				}
-			}catch(e){}
-			await updateProxyState()
-			// reload active tab so user sees proxy effect immediately
-			try{ chrome.tabs.query({active:true,currentWindow:true}, tabs=>{ if(tabs && tabs[0] && tabs[0].id) chrome.tabs.reload(tabs[0].id) }) }catch(e){}
-			proxyBtn.disabled = false
-		})
-
-			proxyBtn.addEventListener('mouseenter', ()=>{
-				const lbl = proxyBtn.dataset.label || 'ready'
-				if(lbl === 'working') proxyBtn.textContent = t('proxy_stop')
-				else proxyBtn.textContent = t('proxy_start')
-			})
-			proxyBtn.addEventListener('mouseleave', async ()=>{ await updateProxyState() })
-		// initial update
-		updateProxyState()
-		}
+        // Explicit commands only: never poll the panel for core status.
+        const coreButtons = [document.getElementById('coreStart'), document.getElementById('coreStop')]
+        let coreRequestPending = false
+        async function controlCore(method){
+            if(coreRequestPending) return
+            coreRequestPending = true
+            coreButtons.forEach(button=>{ button.disabled = true })
+            const status = document.getElementById('status')
+            status.textContent = t('core_pending')
+            try{
+                const s = await getServer()
+                const response = await callApi(s.serverUrl || 'http://192.168.1.1:2017', s.token, '/api/v2ray', method)
+                if(!response || response.code !== 'SUCCESS') throw new Error((response && response.message) || 'unknown')
+                status.textContent = t('core_command_done')
+            }catch(e){
+                status.textContent = t('core_command_failed') + e.message
+            }finally{
+                coreRequestPending = false
+                coreButtons.forEach(button=>{ button.disabled = false })
+            }
+        }
+        coreButtons[0].addEventListener('click', ()=>controlCore('POST'))
+        coreButtons[1].addEventListener('click', ()=>controlCore('DELETE'))
 
 		// --- Per-site proxy switch ---
 		const proxySiteToggle = document.getElementById('proxySiteToggle')

@@ -67,43 +67,20 @@ button:active {
     justify-content: center
 }
 
-#proxyState {
-    min-width: 70px;
-    color: #fff
+.core-controls {
+    display: flex;
+    gap: 4px;
 }
 
-/* default neutral button */
-.btn-neutral {
-    background: #f2f2f2;
-    color: #333
+.core-controls button {
+    width: auto;
+    padding: 6px;
+    font-size: 11px;
 }
 
-/* Colors from GUI buefy.scss */
-.state-working {
-    background: #506da4;
-    color: #fff
-}
-
-.state-working:hover {
-    background: #40557f
-}
-
-.state-ready {
-    background: #dc8e47;
-    color: #fff
-}
-
-.state-ready:hover {
-    background: #b86f2e
-}
-
-.state-starting {
-    background: #4497a5;
-    color: #fff
-}
-
-.state-starting:hover {
-    background: #347b86
+button:disabled {
+    cursor: default;
+    opacity: .6;
 }
 
 /* small hover for general buttons */

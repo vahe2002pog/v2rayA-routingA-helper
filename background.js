@@ -3,16 +3,6 @@
 
 const storage = chrome.storage.local
 
-async function bgCallApi(server, token, path, method='GET', body=null){
-  const headers = {'Content-Type':'application/json'}
-  if(token) headers['Authorization'] = 'Bearer ' + token
-  const opts = {method, headers}
-  if(body) opts.body = JSON.stringify(body)
-  const r = await fetch(server.replace(/\/$/,'') + path, opts)
-  if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
-  return await r.json()
-}
-
 // --- Browser proxy management ---
 // Model:
 // - proxy_enabled: master switch
@@ -219,14 +209,6 @@ async function applyProxy(){
   }catch(e){ console.warn('[v2rayA] applyProxy error:', e) }
 }
 
-async function bgFetchPorts(){
-  const s = await new Promise(res=>storage.get(['serverUrl','token'], res))
-  const server = s.serverUrl || 'http://192.168.1.1:2017'
-  const resp = await bgCallApi(server, s.token, '/api/ports', 'GET')
-  if(!resp || resp.code !== 'SUCCESS') throw new Error((resp && resp.message) || 'fetch failed')
-  return resp.data || {}
-}
-
 // Re-apply on startup (with dynamic domain init) and when relevant storage keys change
 initDynamicDomains()
 try{
@@ -304,10 +286,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse)=>{
     })()
     return true
   }
-  if(msg && msg.type === 'PROXY_FETCH_PORTS'){
-    bgFetchPorts().then(data=>sendResponse({ok:true, data})).catch(e=>sendResponse({ok:false, error:e.message}))
-    return true
-  }
+
 
 })
 
