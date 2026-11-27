@@ -164,43 +164,6 @@ textarea:focus {
     width: 100%
 }
 
-/* Tabs for Current / Global */
-.tabs {
-    display: flex;
-    gap: 6px;
-}
-
-.tab {
-    background: #f2f2f2;
-    border: 1px solid #e0e0e0;
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.tab.active {
-    background: #fff;
-    border-bottom: 2px solid #506da4;
-    font-weight: 600;
-}
-
-.tab-content textarea {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 8px;
-    font-family: 'Inter', Arial, Helvetica, sans-serif;
-    font-size: 13px;
-    max-height: 230px;
-    max-width: 315px;
-    min-width: 315px;
-    overflow: auto;
-    white-space: pre-wrap;
-}
-
-.tab-content textarea[style*="display:none"] {
-    display: none;
-}
-
 .header-settings-btn {
     width: 34px;
     height: 34px;
@@ -208,48 +171,6 @@ textarea:focus {
     display: flex;
     align-items: center;
     justify-content: center
-}
-
-/* Visual diff for current textarea */
-.rules-diff {
-    font-size: 12px;
-    margin-top: 8px;
-    max-height: 92px;
-    overflow: auto;
-    border: 1px solid #eee;
-    padding: 6px;
-    background: #fafafa;
-}
-
-.diff-line {
-    display: flex;
-    gap: 8px;
-    padding: 2px 4px
-}
-
-.diff-line.server {
-    background: #e8f4ff
-}
-
-.diff-line.local {
-    background: #fff4e5
-}
-
-.line-num {
-    color: #888;
-    width: 28px;
-    display: inline-block;
-    text-align: right;
-    margin-right: 8px
-}
-
-.line-text {
-    white-space: pre-wrap;
-    flex: 1
-}
-
-.save {
-    padding: 6px
 }
 
 textarea {
