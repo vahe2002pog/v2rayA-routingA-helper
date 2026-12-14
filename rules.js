@@ -1,22 +1,3 @@
-const storage = chrome.storage.local
-
-function getServer(){ return new Promise(res=>storage.get(['serverUrl','token','username'], r=>res(r))) }
-function setServer(obj){ return new Promise(res=>storage.set(obj, ()=>res())) }
-
-async function callApi(server, token, path, method='GET', body=null){
-  const headers = {'Content-Type':'application/json'}
-  if(token) headers['Authorization'] = 'Bearer ' + token
-  const opts = {method, headers}
-  if(body) opts.body = JSON.stringify(body)
-  const controller = new AbortController()
-  const timer = setTimeout(()=>controller.abort(), 8000)
-  try{
-    const r = await fetch(server.replace(/\/$/,'') + path, {...opts, signal: controller.signal})
-    if(!r.ok){ const txt = await r.text(); throw new Error(r.status + ' ' + txt) }
-    return await r.json()
-  }finally{ clearTimeout(timer) }
-}
-
 async function getCurrentTabHost(){
   return new Promise(res=>{
     chrome.tabs.query({active:true,currentWindow:true}, tabs=>{

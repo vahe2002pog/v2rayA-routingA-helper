@@ -1,4 +1,4 @@
-v2rayA RoutingA Helper ? browser extension
+v2rayA RoutingA Helper for v2rayA 2.5.17
 
 Features
 - Login to v2rayA and save the JWT token in extension storage.
@@ -18,8 +18,9 @@ Configuration
 Notes
 - RoutingA configuration tabs, editing and compaction have been removed.
 - The extension does not fetch or write /api/routingA.
-- Panel API requests only run on explicit login, start or stop clicks (/api/login and /api/v2ray).
+- Panel API requests only run on explicit login, status, start or stop clicks (/api/login, /api/touch and /api/v2ray).
 - Opening the popup, hovering buttons and changing browser proxy settings do not call the panel API.
 - Enter the proxy port manually; automatic port retrieval has been removed.
 - Explicit API requests have an 8-second client timeout, no retries, and duplicate-click protection.
-- The authentication token is stored locally in browser storage.
+- The authentication token is stored locally. Sign in again after resetting the router database. Passwords are never saved.
+- For a router, enable port sharing in v2rayA so LAN clients can reach the HTTP proxy on 20171. The panel uses port 2017.

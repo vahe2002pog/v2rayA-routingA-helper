@@ -73,9 +73,10 @@ button:active {
 }
 
 .core-controls button {
+    flex: 1;
     width: auto;
-    padding: 6px;
-    font-size: 11px;
+    padding: 8px;
+    font-size: 13px;
 }
 
 button:disabled {

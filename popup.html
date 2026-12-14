@@ -12,17 +12,16 @@
       <img class="header-favicon" src="icons/favicon.svg" alt="favicon">
       <h1 class="big-title">v2rayA RoutingA Helper</h1>
     </div>
-    <div class="header-buttons">
-      <div class="core-controls">
+    <div class="core-controls">
+        <button id="coreStatus" data-i18n="core_status">Status</button>
         <button id="coreStart" data-i18n="proxy_start">Start</button>
         <button id="coreStop" data-i18n="proxy_stop">Stop</button>
-      </div>
-      <div class="header-buttons">
+    </div>
+    <div class="header-buttons">
         <button id="showDomains" class="header-btn" data-i18n-title="show_domains_title" title="Show contacted domains"><img class="icon" src="icons/link-variant-plus.svg" alt="domains"></button>
         <button id="headerRefresh" class="header-btn" data-i18n-title="reload_title" title="Reload"><img class="icon" src="icons/reload.svg" alt="Reload"></button>
         <button id="openPanel" class="header-btn" data-i18n-title="open_panel_title" title="Open panel"><img class="icon" src="icons/open-in-new.svg" alt="open"></button>
         <button id="openSettings" class="header-settings-btn" data-i18n-title="settings_title_btn" title="Settings"><img class="icon" src="icons/cog.svg" alt="settings"></button>
-      </div>
     </div>
   </div>
   <div id="popupRules">
@@ -36,9 +35,10 @@
     </label>
   </div>
   <div id="proxyHint" class="muted"></div>
-  <div id="status" class="muted"></div>
+  <div role="status" id="status" class="muted"></div>
   </div>
   <script src="i18n.js"></script>
+  <script src="panel.js"></script>
   <script src="rules.js"></script>
   <script src="popup_main.js"></script>
 </body>

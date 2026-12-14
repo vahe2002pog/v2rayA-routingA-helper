@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 		}
 
         // Explicit commands only: never poll the panel for core status.
-        const coreButtons = [document.getElementById('coreStart'), document.getElementById('coreStop')]
+        const coreButtons = [document.getElementById('coreStart'), document.getElementById('coreStop'), document.getElementById('coreStatus')]
         let coreRequestPending = false
         async function controlCore(method){
             if(coreRequestPending) return
@@ -31,9 +31,10 @@ document.addEventListener('DOMContentLoaded', async ()=>{
             status.textContent = t('core_pending')
             try{
                 const s = await getServer()
-                const response = await callApi(s.serverUrl || 'http://192.168.1.1:2017', s.token, '/api/v2ray', method)
-                if(!response || response.code !== 'SUCCESS') throw new Error((response && response.message) || 'unknown')
-                status.textContent = t('core_command_done')
+                if(!s.token) throw new Error(t('session_expired'))
+                const data = await callApi(s.serverUrl, s.token, method === 'GET' ? 'touch' : 'v2ray', method)
+                if(typeof data?.running !== 'boolean') throw new Error(t('invalid_panel'))
+                status.textContent = t(data.networkPaused ? 'core_paused' : data.running ? 'core_running' : 'core_stopped')
             }catch(e){
                 status.textContent = t('core_command_failed') + e.message
             }finally{
@@ -43,6 +44,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
         }
         coreButtons[0].addEventListener('click', ()=>controlCore('POST'))
         coreButtons[1].addEventListener('click', ()=>controlCore('DELETE'))
+        coreButtons[2].addEventListener('click', ()=>controlCore('GET'))
 
 		// --- Per-site proxy switch ---
 		const proxySiteToggle = document.getElementById('proxySiteToggle')
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 			openPanel.addEventListener('click', async ()=>{
 				try{
 					const s = await getServer()
-					const url = (s.serverUrl || 'http://192.168.1.1:2017') + '/'
+					const url = panelUrl(s.serverUrl) + '/'
 					chrome.tabs.create({url})
 				}catch(e){ window.open('http://192.168.1.1:2017/') }
 			})
