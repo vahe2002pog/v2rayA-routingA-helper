@@ -9,13 +9,8 @@
 <body>
   <div class="header-container">
     <div class="header-left">
-      <img class="header-favicon" src="icons/favicon.svg" alt="favicon">
-      <h1 class="big-title">v2rayA RoutingA Helper</h1>
-    </div>
-    <div class="core-controls">
-        <button id="coreStatus" data-i18n="core_status">Status</button>
-        <button id="coreStart" data-i18n="proxy_start">Start</button>
-        <button id="coreStop" data-i18n="proxy_stop">Stop</button>
+      <img class="header-favicon" src="icons/favicon.svg" alt="">
+      <h1 class="big-title">v2rayA <small>RoutingA Helper</small></h1>
     </div>
     <div class="header-buttons">
         <button id="showDomains" class="header-btn" data-i18n-title="show_domains_title" title="Show contacted domains"><img class="icon" src="icons/link-variant-plus.svg" alt="domains"></button>
@@ -24,11 +19,16 @@
         <button id="openSettings" class="header-settings-btn" data-i18n-title="settings_title_btn" title="Settings"><img class="icon" src="icons/cog.svg" alt="settings"></button>
     </div>
   </div>
+    <div class="core-controls">
+        <button id="coreStatus" data-i18n="core_status">Status</button>
+        <button id="coreStart" data-i18n="proxy_start">Start</button>
+        <button id="coreStop" data-i18n="proxy_stop">Stop</button>
+    </div>
   <div id="popupRules">
-    <div class="muted"><span data-i18n="current_host">Current host:</span> <span id="currentHost">-</span></div>
+    <div class="host muted"><span data-i18n="current_host">Current host:</span> <span id="currentHost">-</span></div>
   <hr />
   <div class="proxy-toggle-row">
-    <span data-i18n="proxy_this_site">Proxy this site</span>
+    <label for="proxySiteToggle" data-i18n="proxy_this_site">Proxy this site</label>
     <label class="switch">
       <input id="proxySiteToggle" type="checkbox">
       <span class="slider"></span>
@@ -42,4 +42,4 @@
   <script src="rules.js"></script>
   <script src="popup_main.js"></script>
 </body>
- 
+</html>

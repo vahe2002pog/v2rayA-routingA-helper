@@ -62,19 +62,21 @@ async function getCurrentTabDomains(){
 function showDomainsModal(domains){
   let modal = document.getElementById('domainsModal')
   if(modal) modal.remove()
-  modal = document.createElement('div')
+  modal = document.createElement('dialog')
   modal.id = 'domainsModal'
-  modal.style = 'position:fixed;left:10%;top:10%;width:80%;height:80%;background:#fff;border:1px solid #888;box-shadow:0 2px 10px rgba(0,0,0,0.5);z-index:9999;padding:12px;overflow:auto;'
 
   const header = document.createElement('div')
   header.style = 'display:flex;align-items:center;justify-content:space-between'
   const title = document.createElement('h3')
   title.textContent = t('contacted_domains')
+  title.id = 'domainsTitle'
+  modal.setAttribute('aria-labelledby', title.id)
+  modal.onclose = ()=>modal.remove()
   const rightBtns = document.createElement('div')
   rightBtns.style = 'display:flex;gap:8px;align-items:center'
   // refresh button (left of Close)
   const refreshBtn = document.createElement('button')
-  refreshBtn.title = 'Refresh domains'
+  refreshBtn.title = t('reload_title')
   const rimg = document.createElement('img')
   rimg.src = 'icons/reload.svg'
   rimg.alt = 'refresh'
@@ -90,13 +92,10 @@ function showDomainsModal(domains){
       showDomainsModal(domains)
     }catch(err){ const st = document.getElementById('status'); if(st) st.textContent = t('refresh_failed')+(err.message||err) }
   }
-  // make buttons same height and style
-  refreshBtn.style = 'height:30px;display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer'
 
   const closeBtn = document.createElement('button')
   closeBtn.textContent = t('close')
   closeBtn.onclick = ()=>{ modal.remove() }
-  closeBtn.style = 'height:30px;display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer'
   rightBtns.appendChild(refreshBtn)
   rightBtns.appendChild(closeBtn)
   header.appendChild(title)
@@ -104,12 +103,12 @@ function showDomainsModal(domains){
   modal.appendChild(header)
 
   const list = document.createElement('ul')
-  list.style = 'list-style:none;padding:0;margin:8px 0;max-height:calc(100% - 80px);overflow:auto'
   if(!domains || domains.length === 0){
     const p = document.createElement('div')
     p.textContent = t('no_domains_list')
     modal.appendChild(p)
     document.body.appendChild(modal)
+    modal.showModal()
     return
   }
 
@@ -122,7 +121,6 @@ function showDomainsModal(domains){
 
   items.forEach(d=>{
     const li = document.createElement('li')
-    li.style = 'display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-bottom:1px solid #eee'
     const span = document.createElement('span')
     const host = (typeof d === 'string') ? d : (d && d.host) ? d.host : ''
     const failed = (typeof d === 'object') ? !!d.failed : false
@@ -169,6 +167,7 @@ function showDomainsModal(domains){
 
   modal.appendChild(list)
   document.body.appendChild(modal)
+  modal.showModal()
 }
 
 window.onload = async ()=>{

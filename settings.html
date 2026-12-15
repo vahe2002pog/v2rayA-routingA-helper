@@ -15,7 +15,7 @@
   </div>
 
   <section class="settings-section">
-    <label class="muted" data-i18n="server_url">Server URL</label>
+    <label for="serverUrl" class="muted" data-i18n="server_url">Server URL</label>
     <input id="serverUrl" class="settings-input" placeholder="http://192.168.1.1:2017">
   </section>
 
@@ -43,7 +43,7 @@
         <img src="icons/flag_en.svg" class="settings-flag" alt="EN"> English
       </button>
       <button class="lang-btn settings-lang-btn" data-lang="ru">
-        <img src="icons/flag_ru.svg" class="settings-flag" alt="RU"> Russian
+        <img src="icons/flag_ru.svg" class="settings-flag" alt="RU"> Русский
       </button>
     </div>
   </section>
@@ -59,15 +59,15 @@
 
     <div class="settings-proxy-grid">
       <div class="settings-host-field">
-        <label class="muted" data-i18n="proxy_browser_host">Proxy host</label>
+        <label for="proxyHost" class="muted" data-i18n="proxy_browser_host">Proxy host</label>
         <input id="proxyHost" class="settings-input" placeholder="192.168.1.1">
       </div>
       <div>
-        <label class="muted" data-i18n="proxy_browser_port">Port</label>
+        <label for="proxyPort" class="muted" data-i18n="proxy_browser_port">Port</label>
         <input id="proxyPort" class="settings-input" placeholder="20171">
       </div>
       <div>
-        <label class="muted" data-i18n="proxy_browser_scheme">Protocol</label>
+        <label for="proxyScheme" class="muted" data-i18n="proxy_browser_scheme">Protocol</label>
         <select id="proxyScheme" class="settings-select">
           <option value="http">HTTP</option>
           <option value="socks5">SOCKS5</option>
@@ -76,7 +76,7 @@
       </div>
     </div>
 
-    <label class="muted" data-i18n="proxy_browser_domains">Proxied domains (one per line)</label>
+    <label for="proxyDomains" class="muted" data-i18n="proxy_browser_domains">Proxied domains (one per line)</label>
     <textarea id="proxyDomains" class="settings-textarea" rows="3"></textarea>
     <button class="settings-wide-btn" id="btnSaveProxy" data-i18n="proxy_save">Save proxy settings</button>
     <div id="proxyStatus" class="muted"></div>
